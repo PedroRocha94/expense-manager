@@ -1,0 +1,61 @@
+services:
+  nginx:
+    build: 
+      context: .
+      dockerfile: ./docker/nginx/Dockerfile
+    container_name: nginx
+    restart: always
+    ports:
+      - 80:80
+      - 443:443
+    networks:
+      - expense-manager
+    depends_on:
+      - api
+      - database
+      # - front
+
+  # front:
+  #   build:
+  #     context: ../vida-web
+  #     dockerfile: Dockerfile
+  #   container_name: front
+  #   restart: always
+  #   ports:
+  #     - 3000:3000
+  #   depends_on:
+  #     - api
+  #   networks:
+  #     - expense-manager
+
+  api:
+    build: 
+      context: .
+      dockerfile: ./docker/api/Dockerfile
+    container_name: api
+    restart: always
+    env_file:
+      - .env
+    ports:
+      - 8000:8000
+    depends_on:
+      - database
+    networks:
+      - expense-manager
+
+  database:
+    build:
+      context: .
+      dockerfile: ./docker/database/Dockerfile
+    container_name: expense-manager-database
+    restart: always
+    ports:
+      - "5432:5432"
+    networks:
+      - expense-manager
+    volumes:
+      - C:\Users\pedro\OneDrive\Documentos\projetos\expense-manager-api\backups:/var/lib/postgresql/data
+
+networks:
+  expense-manager:
+    driver: bridge

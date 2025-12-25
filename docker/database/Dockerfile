@@ -1,0 +1,8 @@
+FROM postgres:16
+
+ENV POSTGRES_DB=expense-manager
+ENV POSTGRES_USER=admin
+ENV POSTGRES_PASSWORD=admin
+ENV POSTGRES_TZ=America/Sao_Paulo
+
+EXPOSE 5432
